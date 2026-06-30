@@ -8,6 +8,7 @@ import loja.controller.ProdutoController;
 import loja.model.Calcado;
 import loja.model.Produto;
 import loja.model.Roupa;
+import loja.util.Cores;
 import loja.exception.TamanhoInvalidoException;
 
 public class Menu {
@@ -23,16 +24,18 @@ public class Menu {
 		produtoTeste();
 
 		while(continua == 'S') {
-			System.out.println("┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓ ");
-			System.out.println("│	➤ Boutique Vittoria   	 ");
-			System.out.println("┝━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┨ ");
-			System.out.println("│1 - Cadastrar produto");
-			System.out.println("│2 - Listar todos os produtos");
-			System.out.println("│3 - Consultar produto pelo ID");
-			System.out.println("│4 - Atualizar produto");
-			System.out.println("│5 - Deletar produto");
-			System.out.println("│0 - Sair");	
-			System.out.println("┖━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛ ");
+			System.out.printf(Cores.ANSI_PURPLE_BACKGROUND_BRIGHT, Cores.TEXT_BLACK);
+			System.out.println("┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓   ");
+			System.out.println("│	➤ Boutique Vittoria   	 	");
+			System.out.println("┝━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┨   ");
+			System.out.println("│1 - Cadastrar produto			");
+			System.out.println("│2 - Listar todos os produtos		");
+			System.out.println("│3 - Consultar produto pelo ID		");
+			System.out.println("│4 - Atualizar produto			");
+			System.out.println("│5 - Deletar produto			");
+			System.out.println("│0 - Sair				");	
+			System.out.println("┖━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛   ");
+			System.out.println(Cores.TEXT_RESET);
 			System.out.print(" ➤ Digite a opção desejada: ");
 			try {
 				opcao = leia.nextInt();
