@@ -8,6 +8,7 @@ import loja.controller.ProdutoController;
 import loja.model.Calcado;
 import loja.model.Produto;
 import loja.model.Roupa;
+import loja.exception.TamanhoInvalidoException;
 
 public class Menu {
 	//IMPORTAÇÕES
@@ -131,22 +132,48 @@ public class Menu {
 		
 		switch(tipo) {
 		case 1 -> { //ROUPA
-			System.out.print("Digite o tamanho da roupa: ");
-			char tamanho = leia.next().charAt(0);
-			leia.nextLine();
-			
+		char tamanho = ' ';
+
+		while (true) {
+			try {
+				System.out.print("Digite o tamanho da roupa: ");
+				tamanho = Character.toUpperCase(leia.next().charAt(0));
+				leia.nextLine();
+				//PARA ACEITAR APENAS P, M OU G
+			    if (tamanho != 'P' && tamanho != 'M' && tamanho != 'G') {
+			      throw new TamanhoInvalidoException();
+			    }
+			    break;
+
+			} catch (TamanhoInvalidoException e) {
+			        System.out.println(e.getMessage());
+			    }
+			}
+
 			System.out.print("Digite a cor da roupa: ");
 			String cor = leia.next();
-			
+
 			produtoController.cadastrarProduto(new Roupa(nome, produtoController.gerariD(0), tipo, marca, preco, estoque, tamanho, cor));
 		}
 		case 2 -> { //CALÇADO
-			System.out.print("Digite a numeração do calçado: ");
-			int numeracao = leia.nextInt();
-			leia.nextLine();
-			
-			produtoController.cadastrarProduto(new Calcado(nome, produtoController.gerariD(0), tipo, marca, preco, estoque, numeracao));
+		int numeracao = 0;
+		
+		while (true) {
+			try {
+				System.out.print("Digite a numeração do calçado: ");
+				numeracao = leia.nextInt();
+				leia.nextLine();
+				//PARA NÃO ACEITAR NUMEROS MENORES QUE 30 E MAIORES QUE 44
+				if (numeracao < 30 || numeracao > 44) {
+				  throw new TamanhoInvalidoException();
+			}
+				break;
+			}catch (TamanhoInvalidoException e) {
+		        System.out.println(e.getMessage());
+			}
 		}
+			produtoController.cadastrarProduto(new Calcado(nome, produtoController.gerariD(0), tipo, marca, preco, estoque, numeracao));
+		}	
 		default -> System.out.println("Tipo de produto inválido.");
 		}
 	}
@@ -220,26 +247,56 @@ public class Menu {
 				char tamanho = roupa.getTamanho();
 				String cor = roupa.getCor();
 				
+				//MUDAR TAMANHO
 				System.out.printf("Tamanho atual: %c"
 						+ "%nDigite o novo tamanho da roupa (Pressione ENTER para manter o tamanho atual)", tamanho);
-				entrada = leia.nextLine();
+				String entradaTamanho = leia.nextLine();
 				
+				//VALIDAR TAMANHO
+				if(!entradaTamanho.isEmpty()) {
+					char novoTamanho = Character.toUpperCase(entradaTamanho.charAt(0));
+					try{
+						if(novoTamanho != 'P' && novoTamanho != 'M' && novoTamanho != 'G') {
+							throw new TamanhoInvalidoException();
+					}
+					tamanho = novoTamanho;
+				}catch (TamanhoInvalidoException e) {
+					System.out.println(e.getMessage());
+		            return;
+				}
+			}	
+				tamanho = entrada.isEmpty() ? tamanho : entrada.charAt(0);
+
+				//MUDAR COR
 				System.out.printf("Cor atual: %s"
 						+ "%nDigite a nova cor da roupa (Pressione ENTER para manter a cor atual)", cor);
 				entrada = leia.nextLine();
 				
-				tamanho = entrada.isEmpty() ? tamanho : entrada.charAt(0);
 				cor = entrada.isEmpty() ? cor : entrada;
 
 				produtoController.atualizarProduto(new Roupa(nome, id, tipo, marca, preco, estoque, tamanho, cor));
 			}
+			
 			case 2 -> {//ATUALIZAR CALÇADO
 				Calcado calcado = (Calcado) produto.get();
 				int numeracao = calcado.getNumeracao();
 				
 				System.out.printf("Numeração atual do calçado: %d"
 						+ "%nDigite a nova numeração (Pressione ENTER para manter a numeração atual)", numeracao);
-				entrada = leia.nextLine();
+				String entradaNumeracao = leia.nextLine();
+				
+				if(!entradaNumeracao.isEmpty()) {
+					try{
+					int novaNumeracao = Integer.parseInt(entradaNumeracao);
+						if(novaNumeracao < 30 || novaNumeracao > 44) {
+							throw new TamanhoInvalidoException();
+					}
+					numeracao = novaNumeracao;
+				}catch (TamanhoInvalidoException e) {
+					System.out.println(e.getMessage());
+		            return;
+				}
+			}	
 				
 				numeracao = entrada.isEmpty() ? numeracao : Integer.parseInt(entrada);
 				
