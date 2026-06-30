@@ -75,7 +75,7 @@ public abstract class Produto {
 		System.out.println("┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
 		System.out.println("│ ➤ Dados do produto     ");
 		System.out.println("┖━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");		
-		System.out.println("Nome do produto:   " +this.nome);
+		System.out.println("Nome do produto: " +this.nome);
 		System.out.printf("ID do produto: %d", this.id);
 		System.out.printf("%nTipo: %s", tipo);
 		System.out.printf("%nMarca: %s", this.marca);
