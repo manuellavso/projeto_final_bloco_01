@@ -71,6 +71,8 @@ public class Menu {
 				}
 		}		
 	}
+	
+	//MÉTODOS
 	//MÉTODO SOBRE
 	public static void sobre() {
 		System.out.println("┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓");
@@ -81,7 +83,6 @@ public class Menu {
 		System.out.println("┖━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛");
 	}
 	
-	
 	//MÉTODO ENCERRAR
 	public static void encerrar() {
 		System.out.println("➤ Obrigado pela preferência!");
@@ -89,6 +90,7 @@ public class Menu {
 		sobre();
 		System.exit(0);
 	}
+	
 	
 	
 }
