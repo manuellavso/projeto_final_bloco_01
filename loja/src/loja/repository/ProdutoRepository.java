@@ -1,4 +1,4 @@
-package repository;
+package loja.repository;
 
 import loja.model.Produto;
 
